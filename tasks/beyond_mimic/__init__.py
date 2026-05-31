@@ -61,5 +61,35 @@ class K1FightControllerCfg(K1BeyondMimicControllerCfg):
         ]
 
 
+@configclass
+class K113506StageIIControllerCfg(K1BeyondMimicControllerCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        self.policy.motion_path = "motions/135_06_stageii.npz"
+        self.policy.checkpoint_path = "models/135_06_stageii.pt"
+        self.robot.joint_stiffness = [
+            3.948, 3.948,
+            3.948, 3.948, 3.948, 3.948,
+            3.948, 3.948, 3.948, 3.948,
+            30.201, 21.448, 17.846, 60.402, 35.692, 35.692,
+            30.201, 21.448, 17.846, 60.402, 35.692, 35.692,
+        ]
+        self.robot.joint_damping = [
+            0.251, 0.251,
+            0.251, 0.251, 0.251, 0.251,
+            0.251, 0.251, 0.251, 0.251,
+            3.605, 2.560, 2.130, 4.807, 4.260, 4.260,
+            3.605, 2.560, 2.130, 4.807, 4.260, 4.260,
+        ]
+        self.robot.effort_limit = [
+            6, 6,
+            14, 14, 14, 14,
+            14, 14, 14, 14,
+            68, 76, 38.3, 112, 38.3, 38.3,
+            68, 76, 38.3, 112, 38.3, 38.3,
+        ]
+
+
 register_task("k1_mj2", K1MJ2ControllerCfg())
 register_task("k1_fight", K1FightControllerCfg())
+register_task("k1_135_06_stageii", K113506StageIIControllerCfg())
